@@ -39,6 +39,10 @@ input {
     // focus-follows-mouse
 }
 
+cursor {
+	xcursor-theme "nier-cursors-bin"
+}
+
 gestures {
     hot-corners {
         bottom-right
@@ -57,7 +61,7 @@ layout {
 	gaps 4
 	// Options: never, always, on-overflow
     center-focused-column "never"
-	always-center-single-column
+	// always-center-single-column
 	// Options: normal, tabbed
 	// default-column-display "normal"
 
@@ -82,8 +86,8 @@ layout {
     // dark variant can swap them without touching the rest of the config.
     focus-ring {
         width 2
-        active-gradient from="#48463dee" to="#7c7460ee" angle=45
-        inactive-color "#7c7460aa"
+        /*active-gradient from="#48463dee" to="#7c7460ee" angle=45
+        inactive-color "#7c7460aa"*/
     }
     
     shadow {
@@ -95,8 +99,8 @@ layout {
     }
 
     struts {
-        left 64
-        right 64
+        left 210
+        right 24
     }
 
 }
@@ -113,13 +117,18 @@ animations {}
 
 window-rule {
     match app-id=r#"firefox$"# title="^Picture-in-Picture$"
+	match app-id="^steam$" title="^Sign in to Steam$"
+	match app-id="^steam$" title=r#"^notificationtoasts_\d+_desktop$"#
+	match app-id="^discord$" title="^Discord Updater$"
     open-floating true
+    open-focused false
+    default-floating-position x=4 y=4 relative-to="bottom-left"
 }
 
 window-rule {
-    match app-id="steam" title=r#"^notificationtoasts_\d+_desktop$"#
+    match is-floating=true
     open-focused false
-    default-floating-position x=12 y=12 relative-to="top-left"
+    default-floating-position x=4 y=4 relative-to="bottom-left"
 }
 
 window-rule {
@@ -127,6 +136,11 @@ window-rule {
     match app-id=r#"^org\.gnome\.World\.Secrets$"#
 
     block-out-from "screen-capture"
+}
+
+window-rule {
+    match title="^Steam Big Picture Mode$"
+    open-fullscreen true
 }
 
 window-rule {
