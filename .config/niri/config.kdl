@@ -82,12 +82,8 @@ layout {
     	// proportion 0.5; 
     }
 
-    // YoRHa light window chrome. Keep these values grouped so a future
-    // dark variant can swap them without touching the rest of the config.
     focus-ring {
         width 2
-        /*active-gradient from="#48463dee" to="#7c7460ee" angle=45
-        inactive-color "#7c7460aa"*/
     }
     
     shadow {
@@ -103,6 +99,13 @@ layout {
         right 24
     }
 
+}
+
+blur {
+	passes 2        // more passes = stronger blur (default: 3)
+	offset 3.0      // sample distance per pass (default: 3.0)
+	noise 0.03      // grain overlay (default: 0.02)
+	saturation 1.0  // color saturation boost (default: 1.5)
 }
 
 spawn-at-startup "noctalia"
@@ -157,13 +160,6 @@ window-rule {
 layer-rule {
   match namespace="^noctalia-backdrop"
   place-within-backdrop true
-}
-
-blur {
-	passes 2        // more passes = stronger blur (default: 3)
-	offset 3.0      // sample distance per pass (default: 3.0)
-	noise 0.03      // grain overlay (default: 0.02)
-	saturation 1.0  // color saturation boost (default: 1.5)
 }
 
 environment { 
