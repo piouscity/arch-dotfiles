@@ -1,11 +1,5 @@
 [include]
 files = [
-	"/usr/share/umbriel/effects/animation/reveal/effect.toml",
-	"/usr/share/umbriel/effects/animation/squash/effect.toml",
-	"/usr/share/umbriel/effects/border/audio/effect.toml",
-	"/usr/share/umbriel/effects/cursor/trail/effect.toml",
-	"/usr/share/umbriel/effects/screen/vignette/effect.toml",
-	"/usr/share/umbriel/effects/window/scanlines/effect.toml",
 	"/usr/share/umbriel/effects/animation/workspace_wipe/effect.toml",
 ]
 
@@ -31,11 +25,11 @@ lid_open = "umbriel msg output-enable eDP-1"
 # [output.DP-1]
 # Research later when we need specific configuration for each monitor.
 
-[apperance]
+[appearance]
 # prefer_no_scd = false		# Default true
 border_width = 2
-outder_border_width = 0
-corner_radius = 10
+outer_border_width = 0
+corner_radius = 16
 drag_opacity = 0.7
 # opaque_fullscreen = false	# Default true
 
@@ -58,9 +52,8 @@ offset_y = 2
 
 [appearance.title_bar]
 
-mode = "on" # Follow client decoration preferences.
-			# Options: "off", "negotiated", "on", "forced".
-height = 18
+mode = "negotiated" # Options: "off", "negotiated", "on", "forced".
+height = 24
 font = "FOT-Rodin Pro 10"
 title_align = "left" 	# "left", "center", "right"
 button_position = "right" 	# or "left"
@@ -80,29 +73,23 @@ duration_ms = 200
 curve = "easeout"	# linear, ease, easeout, snappy, bounce, elastic
 
 [animation.windows_in]
-effect = "reveal"
+effect = ""
 [animation.windows_out]
-effect = "reveal"
-[animation.window_move]
-effect = "squash"
-
-[animation.workspaces]
-style = "reveal"          # Default: "slide"
-effect = "workspace_wipe"
-duration_ms = 300
-curve = "easeout"
+effect = ""
+[animation.windows_move]
+effect = ""
 
 [animation.dialogs]
 dim = 0.3
-[animation.dim_unfocused]
-dim = 0.2
+# [animation.dim_unfocused]
+# dim = 0.2
 
 [effects]
-border = "audio"
+border = ""
 # border_unfocused = true	# Default false
-window = "scanlines"
-screen = "vignette"
-cursor = "trail"
+window = ""
+screen = ""
+cursor = ""
 max_fps = 0 # Follow output's refresh rate
 # in_capture = true		# Default false
 
@@ -111,7 +98,7 @@ x11_input_allow = false		# Require prompt for x11 to control
 tiled_edge_resize = true
 
 [input.focus]
-follows_mouse = "sloppy" # "off", "sloppy", "always"
+follows_mouse = "off" # "off", "sloppy", "always"
 # hover_raises = false	# Default true
 hover_raise_delay_ms = 100
 # refocus_raises = false	# Default true
@@ -231,7 +218,7 @@ down = "overview_spread"	# Default
 
 [layout]
 mode = "scrolling" # "scrolling", "dwindle", "master", or "stacking".
-gap = 4
+gap = 2
 extent_presets = [0.5, 0.7, 1]
 new_exits_fullscreen = []
 client_maximize = "column" # "column", "edges"
@@ -306,8 +293,8 @@ background_render = true
 [[window_rule]]
 match.app_id = [
 	"^private-app$",
-	"^org\.keepassxc\.KeePassXC$",
-	"^org\.gnome\.World\.Secrets$",
+	"^org.keepassxc.KeePassXC$",
+	"^org.gnome.World.Secrets$",
 ]
 block_capture = true
 
@@ -315,14 +302,12 @@ block_capture = true
 match.app_id = "^firefox$"
 windowed_fullscreen = true
 
-[[layer_rule]]
-match.namespace = "^noctalia-(bar-[^\"]+|notification|dock|panel|attached-panel|osd|desktop-widget-[^\"]*)$"
+[[window_rule]]
+match.app_id = "^dev.noctalia.Noctalia$"
 blur = true
-blur_ignore_alpha = 0.4
-blur_popups = true
 
 [[layer_rule]]
-match.namespace = "^noctalia-(notification|dock|panel|attached-panel|osd)$"
+match.namespace = "^noctalia-(bar-[^\"]+|notification|dock|panel|attached-panel|osd)$"
 blur_optimized = false
 
 [[layer_rule]]
