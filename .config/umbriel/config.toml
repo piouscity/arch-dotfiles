@@ -97,7 +97,7 @@ max_fps = 0 # Follow output's refresh rate
 # in_capture = true		# Default false
 
 [input]
-x11_input_allow = false		# Require prompt for x11 to control
+x11_input_allow = true		# false: Require prompt for x11 to control
 tiled_edge_resize = true
 
 [input.focus]
