@@ -67,6 +67,9 @@ button_glyph_size = -1 # Auto
 button_glyph_stroke = -1 # Auto
 button_background = true
 
+[appearance.tab_bar]
+font = "FOT-Rodin Pro 10"
+
 [animation]
 enabled = true
 duration_ms = 200
@@ -131,6 +134,7 @@ down = "overview_spread"	# Default
 "Mod+Q" = { action = "window-close", repeat = false }
 "Mod+Escape" = "session-quit"
 "Mod+Shift+Escape" = { action = "shortcuts-inhibit-toggle", allow_when_inhibited = true, repeat = false }
+"Mod+L" = { action = "spawn noctalia msg session lock", repeat = false }
 "Mod+Slash" = { action = "cheatsheet-toggle", repeat = false }
 
 # Media control
@@ -235,7 +239,8 @@ right = 24
 [layout.scrolling]
 # default_extent_fraction = 0.5   # Default: Unset
 center_focused = "never"	# "never", "always", "on_overflow"
-center_on_overview_select = true
+center_on_overview_select = false
+center_underfull_strip = false	# Default: true
 
 [layout.tabs]
 default_display = "normal"	# "normal", "tabbed"
