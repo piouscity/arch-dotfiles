@@ -338,5 +338,8 @@ enabled = true
 delay_ms = 200
 action = "overview-open"
 
+[environment]
+QT_QPA_PLATFORMTHEME = "qt6ct"
+
 
 
