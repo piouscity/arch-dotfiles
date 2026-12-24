@@ -304,10 +304,6 @@ match.app_id = [
 block_capture = true
 
 [[window_rule]]
-match.app_id = "^firefox$"
-windowed_fullscreen = true
-
-[[window_rule]]
 match.app_id = "^dev.noctalia.Noctalia$"
 blur = true
 
