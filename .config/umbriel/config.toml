@@ -19,6 +19,9 @@ show_cheatsheet = false
 lid_close = "umbriel msg output-disable eDP-1"
 lid_open = "umbriel msg output-enable eDP-1"
 
+[environment]
+QT_QPA_PLATFORMTHEME = "qt6ct"
+
 [screencast]
 # disable_dynamic_confirmation = true	# Default false
 
@@ -127,6 +130,116 @@ tap_button_map = "left_right_middle"
 up = "overview"		# Default
 down = "overview_spread"	# Default
  
+[layout]
+mode = "scrolling" # "scrolling", "dwindle", "master", or "stacking".
+gap = 2
+extent_presets = [0.5, 0.8, 1.12]
+new_exits_fullscreen = []
+client_maximize = "column" # "column", "edges"
+
+[layout.struts]
+left = 210
+right = 24
+
+[layout.stacking]
+# drop_zones = false
+# [layout.stacking.drop_zone_actions]
+# top = "maximize"
+
+[layout.scrolling]
+# default_extent_fraction = 0.5   # Default: Unset
+center_focused = "never"	# "never", "always", "on_overflow"
+center_on_overview_select = false
+center_underfull_strip = false	# Default: true
+
+[layout.tabs]
+default_display = "normal"	# "normal", "tabbed"
+new_tab_position = "end"	# "end", "after_active"
+# There are more options, research when needed.
+
+[[window_rule]]
+match.app_id = "^dev.noctalia.UmbrielSharePicker$"
+default_floating = true
+default_floating_size_px = { width = 800, height = 600 }
+
+[[window_rule]]
+match.app_id = "^dev.noctalia.UmbrielShortcuts$"
+default_floating = true
+default_floating_size_px = { width = 940, height = 640 }
+
+[[window_rule]]
+match.title = [
+	"^(Picture-in-Picture|Picture in picture)$",
+	"^Sign in to Steam$",
+	"^Discord Updater$",
+]
+default_floating = true
+default_maximize = false
+default_position = { x = 4, y = 4, anchor = "bottom_left" }
+default_focused = false
+focus_on_activate = false
+
+[[window_rule]]
+match.title = "^notificationtoasts_.+_desktop"
+default_position = { x = 0, y = 0, anchor = "bottom_left" }
+default_focused = false
+default_pinned = true
+
+[[window_rule]]
+match.is_dialog = true
+title_bar_buttons = ["close"]
+
+[[window_rule]]
+match.app_id = "^steam_app_.*$"
+confine_pointer = true
+
+[[window_rule]]
+match.app_id = "^chromium$"
+touchpad_scroll_factor = 0.5
+
+[[window_rule]]
+match.app_id = "^obs$"
+background_render = true
+
+[[window_rule]]
+match.app_id = [
+	"^private-app$",
+	"^org.keepassxc.KeePassXC$",
+	"^org.gnome.World.Secrets$",
+]
+block_capture = true
+
+[[window_rule]]
+match.app_id = "^dev.noctalia.Noctalia$"
+blur = true
+
+[[layer_rule]]
+match.namespace = "^noctalia-(bar-[^\"]+|notification|dock|panel|attached-panel|osd)$"
+blur_optimized = false
+
+[[layer_rule]]
+match.namespace = "^vicinae$"
+dim_behind = 0.5
+
+[[layer_rule]]
+match.namespace = "^noctalia-notification$"
+block_capture = true
+
+[overview]
+# titles = false	# Default: true
+# close_buttons = false	# Default: true
+right_button_pan = true 
+
+[overview.spread]
+# all_workspaces = false	# Default: true
+# all_outputs = false	# Default: true
+# workspace_strip = false 	# Default: true
+
+[hot_corners.bottom_right]
+enabled = true
+delay_ms = 200
+action = "overview-open"
+ 
 [keybinds]
 # Applications and session
 "Mod+Return" = { action = "spawn kitty", repeat = false }
@@ -219,123 +332,4 @@ down = "overview_spread"	# Default
 "Mod+Space" = "scratchpad-toggle"
 "Mod+Ctrl+Space" = { action = "window-restore-from-scratchpad", repeat = false }
 "Mod+Tab" = "scratchpad-focus-next"
-
-[layout]
-mode = "scrolling" # "scrolling", "dwindle", "master", or "stacking".
-gap = 2
-extent_presets = [0.5, 0.7, 1]
-new_exits_fullscreen = []
-client_maximize = "column" # "column", "edges"
-
-[layout.struts]
-left = 210
-right = 24
-
-[layout.stacking]
-# drop_zones = false
-# [layout.stacking.drop_zone_actions]
-# top = "maximize"
-
-[layout.scrolling]
-# default_extent_fraction = 0.5   # Default: Unset
-center_focused = "never"	# "never", "always", "on_overflow"
-center_on_overview_select = false
-center_underfull_strip = false	# Default: true
-
-[layout.tabs]
-default_display = "normal"	# "normal", "tabbed"
-new_tab_position = "end"	# "end", "after_active"
-# There are more options, research when needed.
-
-[[window_rule]]
-match.app_id = "^dev.noctalia.UmbrielSharePicker$"
-default_floating = true
-default_floating_size_px = { width = 800, height = 600 }
-
-[[window_rule]]
-match.app_id = "^dev.noctalia.UmbrielShortcuts$"
-default_floating = true
-default_floating_size_px = { width = 940, height = 640 }
-
-[[window_rule]]
-match.title = [
-	"^(Picture-in-Picture|Picture in picture)$",
-	"^Sign in to Steam$",
-	"^Discord Updater$",
-]
-default_floating = true
-default_maximize = false
-default_position = { x = 4, y = 4, anchor = "bottom_left" }
-default_focused = false
-focus_on_activate = false
-
-[[window_rule]]
-match.title = "^notificationtoasts_.+_desktop"
-default_position = { x = 0, y = 0, anchor = "bottom_left" }
-default_focused = false
-default_pinned = true
-
-[[window_rule]]
-match.is_dialog = true
-title_bar_buttons = ["close"]
-
-[[window_rule]]
-match.app_id = "^steam_app_.*$"
-confine_pointer = true
-
-[[window_rule]]
-match.app_id = "^chromium$"
-touchpad_scroll_factor = 0.5
-
-# [[window_rule]]
-# match.layout = "stacking"
-# title_bar = "on"
-
-[[window_rule]]
-match.app_id = "^obs$"
-background_render = true
-
-[[window_rule]]
-match.app_id = [
-	"^private-app$",
-	"^org.keepassxc.KeePassXC$",
-	"^org.gnome.World.Secrets$",
-]
-block_capture = true
-
-[[window_rule]]
-match.app_id = "^dev.noctalia.Noctalia$"
-blur = true
-
-[[layer_rule]]
-match.namespace = "^noctalia-(bar-[^\"]+|notification|dock|panel|attached-panel|osd)$"
-blur_optimized = false
-
-[[layer_rule]]
-match.namespace = "^vicinae$"
-dim_behind = 0.5
-
-[[layer_rule]]
-match.namespace = "^noctalia-notification$"
-block_capture = true
-
-[overview]
-# titles = false	# Default: true
-# close_buttons = false	# Default: true
-right_button_pan = true 
-
-[overview.spread]
-# all_workspaces = false	# Default: true
-# all_outputs = false	# Default: true
-# workspace_strip = false 	# Default: true
-
-[hot_corners.bottom_right]
-enabled = true
-delay_ms = 200
-action = "overview-open"
-
-[environment]
-QT_QPA_PLATFORMTHEME = "qt6ct"
-
-
 
