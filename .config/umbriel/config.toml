@@ -158,24 +158,39 @@ new_tab_position = "end"	# "end", "after_active"
 # There are more options, research when needed.
 
 [[window_rule]]
-match.app_id = "^dev.noctalia.UmbrielSharePicker$"
+match.app_id = [
+	"^dev.noctalia.UmbrielSharePicker$",
+	"^dev.noctalia.UmbrielShortcuts$",
+]
 default_floating = true
-default_floating_size_px = { width = 800, height = 600 }
-
-[[window_rule]]
-match.app_id = "^dev.noctalia.UmbrielShortcuts$"
-default_floating = true
-default_floating_size_px = { width = 940, height = 640 }
 
 [[window_rule]]
 match.title = [
 	"^(Picture-in-Picture|Picture in picture)$",
-	"^Sign in to Steam$",
-	"^Discord Updater$",
+	".*[Ff]augus.*[Uu]pdate.*",
 ]
 default_floating = true
 default_maximize = false
 default_position = { x = 4, y = 4, anchor = "bottom_left" }
+default_focused = false
+focus_on_activate = false
+
+[[window_rule]]
+match.title = [
+	"^Sign in to Steam$",
+	"^Discord Updater$",
+	"^Rockstar Games - Sign In$",
+]
+default_floating = false
+default_maximize = false
+default_focused = false
+focus_on_activate = false
+
+[[window_rule]]
+match.app_id = "^steam_app_faugus70fee7fe$"
+match.is_floating = true
+default_floating = false
+default_maximize = false
 default_focused = false
 focus_on_activate = false
 
