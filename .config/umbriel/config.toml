@@ -217,6 +217,14 @@ match.app_id = "^chromium$"
 touchpad_scroll_factor = 0.5
 
 [[window_rule]]
+match.app_id = "^discord$"
+default_scrolling_extent = 0.6
+
+[[window_rule]]
+match.app_id = "^org[.]gnome[.]TextEditor$"
+default_scrolling_extent = 0.5
+
+[[window_rule]]
 match.app_id = "^obs$"
 background_render = true
 
@@ -230,6 +238,13 @@ block_capture = true
 
 [[window_rule]]
 match.app_id = "^dev.noctalia.Noctalia$"
+blur = true
+
+[[window_rule]]
+match.app_id = [
+	"^dev.noctalia.luciole$",
+	"^kitty$",
+]
 blur = true
 
 [[layer_rule]]
