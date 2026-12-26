@@ -1,0 +1,525 @@
+[backdrop]
+enabled = true
+
+[bar]
+order = [ "top_bar", "right_bar" ]
+
+    [bar.right_bar]
+    background_opacity = 0.4999999888241291
+    center = [ "workspaces" ]
+    enabled = true
+    end = []
+    margin_ends = "30%"
+    position = "right"
+    reserve_space = false
+    start = []
+    thickness = 24
+
+        [bar.right_bar.dead_zone.actions]
+        left = "exec niri msg action toggle-overview"
+        right = "none"
+
+    [bar.top_bar]
+    background_opacity = 0.5999999865889549
+    center = [ "active_window" ]
+    concave_edge_corners = false
+    end = [
+        "media",
+        "clipboard",
+        "keyboard_layout",
+        "network",
+        "bluetooth",
+        "spacer_0",
+        "volume",
+        "brightness",
+        "battery",
+        "session"
+    ]
+    margin_ends = "0%"
+    panel_overlap = 0
+    radius = 10
+    start = [ "notifications", "clock", "group:g1", "tray", "taskbar" ]
+    thickness = 32
+
+        [bar.top_bar.dead_zone.actions]
+        left = "panel-toggle control-center home"
+        right = "none"
+
+        [[bar.top_bar.capsule_group]]
+        accordion = false
+        accordion_direction = "end"
+        border_width = 1.0
+        enabled = true
+        fill = "surface_container"
+        id = "g1"
+        members = [ "bar", "warp" ]
+        opacity = 1.0
+        padding = 6.0
+
+[battery]
+warning_threshold = 15
+
+[bluetooth]
+connection_notifications = true
+
+[brightness]
+minimum_brightness = 0.009999999776482582
+
+[desktop_widgets]
+schema_version = 2
+widget_order = [
+    "desktop-widget-0000000000000001",
+    "desktop-widget-0000000000000006",
+    "desktop-widget-0000000000000007",
+    "desktop-widget-0000000000000009",
+    "desktop-widget-000000000000000a",
+    "desktop-widget-000000000000000b",
+    "desktop-widget-000000000000000c",
+    "desktop-widget-000000000000000d"
+]
+
+    [desktop_widgets.grid]
+    cell_size = 8
+    major_interval = 4
+    visible = true
+
+    [desktop_widgets.widget.desktop-widget-0000000000000001]
+    box_height = 192.0
+    box_width = 192.0
+    cx = 107.0
+    cy = 136.0
+    output = "eDP-1"
+    placement_height = 768.0
+    placement_width = 1366.0
+    rotation = 0.0
+    type = "clock"
+
+        [desktop_widgets.widget.desktop-widget-0000000000000001.settings]
+        background_opacity = 0.6
+        clock_style = "analog"
+
+    [desktop_widgets.widget.desktop-widget-0000000000000006]
+    box_height = 272.0
+    box_width = 192.0
+    cx = 107.0
+    cy = 615.0
+    output = "eDP-1"
+    placement_height = 768.0
+    placement_width = 1366.0
+    rotation = 0.0
+    type = "media_player"
+
+        [desktop_widgets.widget.desktop-widget-0000000000000006.settings]
+        album_art_background = true
+        audio_visualizer = true
+        background = true
+        hide_when_no_media = true
+        layout = "horizontal"
+        shadow = false
+
+    [desktop_widgets.widget.desktop-widget-0000000000000007]
+    box_height = 0.0
+    box_width = 0.0
+    cx = 98.0
+    cy = 280.0
+    output = "eDP-1"
+    placement_height = 768.0
+    placement_width = 1366.0
+    rotation = 0.0
+    type = "sysmon"
+
+        [desktop_widgets.widget.desktop-widget-0000000000000007.settings]
+        background_opacity = 0.6
+        display = "gauge"
+        gauge_layout = "vertical"
+        stat = "cpu_usage"
+        stat2 = ""
+
+    [desktop_widgets.widget.desktop-widget-0000000000000009]
+    box_height = 0.0
+    box_width = 0.0
+    cx = 98.0
+    cy = 350.0
+    output = "eDP-1"
+    placement_height = 768.0
+    placement_width = 1366.0
+    rotation = 0.0
+    type = "sysmon"
+
+        [desktop_widgets.widget.desktop-widget-0000000000000009.settings]
+        background_opacity = 0.6
+        display = "gauge"
+        gauge_layout = "vertical"
+        stat = "ram_pct"
+        stat2 = ""
+
+    [desktop_widgets.widget.desktop-widget-000000000000000a]
+    box_height = 0.0
+    box_width = 0.0
+    cx = 98.0
+    cy = 423.0
+    output = "eDP-1"
+    placement_height = 768.0
+    placement_width = 1366.0
+    rotation = 0.0
+    type = "sysmon"
+
+        [desktop_widgets.widget.desktop-widget-000000000000000a.settings]
+        background_opacity = 0.6
+        display = "gauge"
+        gauge_layout = "vertical"
+        stat = "gpu_usage"
+        stat2 = ""
+
+    [desktop_widgets.widget.desktop-widget-000000000000000b]
+    box_height = 0.0
+    box_width = 0.0
+    cx = 157.0
+    cy = 423.0
+    output = "eDP-1"
+    placement_height = 768.0
+    placement_width = 1366.0
+    rotation = 0.0
+    type = "sysmon"
+
+        [desktop_widgets.widget.desktop-widget-000000000000000b.settings]
+        background_opacity = 0.6
+        display = "gauge"
+        gauge_layout = "vertical"
+        show_label = true
+        stat = "cpu_temp"
+        stat2 = ""
+
+    [desktop_widgets.widget.desktop-widget-000000000000000c]
+    box_height = 0.0
+    box_width = 0.0
+    cx = 163.0
+    cy = 280.0
+    output = "eDP-1"
+    placement_height = 768.0
+    placement_width = 1366.0
+    rotation = 0.0
+    type = "sysmon"
+
+        [desktop_widgets.widget.desktop-widget-000000000000000c.settings]
+        background_opacity = 0.6
+        display = "gauge"
+        gauge_layout = "vertical"
+        stat = "cpu_freq"
+        stat2 = ""
+
+    [desktop_widgets.widget.desktop-widget-000000000000000d]
+    box_height = 0.0
+    box_width = 0.0
+    cx = 157.0
+    cy = 350.0
+    output = "eDP-1"
+    placement_height = 768.0
+    placement_width = 1366.0
+    rotation = 0.0
+    type = "sysmon"
+
+        [desktop_widgets.widget.desktop-widget-000000000000000d.settings]
+        background_opacity = 0.6
+        display = "gauge"
+        gauge_layout = "vertical"
+        stat = "gpu_temp"
+        stat2 = ""
+
+[dock]
+active_monitor_only = true
+auto_hide_reveal_delay_ms = 100
+background_opacity = 0.4999999888241291
+enabled = true
+icon_size = 32
+launcher_position = "start"
+pinned = [ "dev.noctalia.luciole", "firefox", "net.donnybeelo.Convey", "steam", "discord" ]
+position = "left"
+reserve_space = false
+show_dots = true
+show_instance_count = false
+
+[hooks]
+started = "setsid -f /home/heal/.config/noctalia/scripts/theme-wallpaper.sh </dev/null >>/home/heal/.local/state/noctalia/theme-wallpaper-hook.log 2>&1"
+theme_mode_changed = "setsid -f /home/heal/.config/noctalia/scripts/theme-wallpaper.sh </dev/null >>/home/heal/.local/state/noctalia/theme-wallpaper-hook.log 2>&1"
+
+[hot_corners]
+enabled = true
+
+[idle]
+behavior_order = [ "lock", "screen-off", "Sleep" ]
+
+    [idle.behavior.Sleep]
+    action = "command"
+    command = "systemctl sleep"
+    enabled = true
+    timeout = 900.0
+
+    [idle.behavior.lock]
+    action = "lock"
+    enabled = true
+    timeout = 600.0
+
+    [idle.behavior.screen-off]
+    action = "screen_off"
+    enabled = true
+    timeout = 660.0
+
+[location]
+auto_locate = true
+
+[lockscreen]
+blur_intensity = 0.3999999910593033
+grace_period_seconds = 5
+tint_intensity = 0.09999999776482582
+transition = [ "crt" ]
+
+[lockscreen_widgets]
+enabled = true
+schema_version = 2
+widget_order = [ "lockscreen-login-box@eDP-1", "lockscreen-widget-0000000000000001" ]
+
+    [lockscreen_widgets.grid]
+    cell_size = 16
+    major_interval = 4
+    visible = true
+
+    [lockscreen_widgets.widget."lockscreen-login-box@eDP-1"]
+    box_height = 196.0
+    box_width = 720.0
+    cx = 683.0
+    cy = 626.0
+    output = "eDP-1"
+    placement_height = 768.0
+    placement_width = 1366.0
+    rotation = 0.0
+    type = "login_box"
+
+        [lockscreen_widgets.widget."lockscreen-login-box@eDP-1".settings]
+        background_color = "surface_container"
+        background_opacity = 0.6
+        background_radius = 12.0
+        center_password_text = true
+        input_opacity = 1.0
+        input_radius = 6.0
+        layout = "regular"
+        show_caps_lock = true
+        show_keyboard_layout = true
+        show_login_button = true
+        show_media = true
+        show_media_controls = true
+        show_password_reveal = false
+        show_session_buttons = true
+        show_unlock_hint = false
+        show_weather = true
+
+    [lockscreen_widgets.widget.lockscreen-widget-0000000000000001]
+    box_height = 192.0
+    box_width = 176.0
+    cx = 683.0
+    cy = 336.0
+    output = "eDP-1"
+    placement_height = 768.0
+    placement_width = 1366.0
+    rotation = 0.0
+    type = "clock"
+
+        [lockscreen_widgets.widget.lockscreen-widget-0000000000000001.settings]
+        background = true
+        background_opacity = 0.6
+        clock_style = "analog"
+
+[notification]
+follow_focused_output = true
+keep_dismissed_in_history = false
+position = "top_left"
+
+[osd.kinds]
+brightness = false
+
+[plugin_settings."ahmedhossamdev/sticky-notes"]
+panel_placement = "floating"
+save_path = "~/document/sticky-notes"
+save_shortcut = false
+use_wallpaper_colors = true
+
+[plugin_settings."levi/warp"]
+panel_placement = "floating"
+
+[plugins]
+enabled = [ "ahmedhossamdev/sticky-notes", "levi/warp" ]
+
+[shell]
+avatar_path = "/home/heal/picture/avatar/automata-bot.JPG"
+font_family = "FOT-Rodin Pro"
+niri_overview_close_on_launch_enabled = true
+niri_overview_type_to_launch_enabled = true
+polkit_agent = true
+settings_window_translucent = true
+telemetry_enabled = false
+umbriel_audio_provider_enabled = true
+
+    [shell.greeter_sync]
+    auto_sync = true
+
+    [shell.launcher]
+    app_grid = true
+    category_icons_only = true
+    layout = "simple"
+
+    [shell.panel]
+    clipboard_placement = "attached"
+    clipboard_position = "auto"
+    control_center_placement = "floating"
+    floating_offset = 2
+    open_near_click_clipboard = true
+    open_near_click_control_center = true
+    open_near_click_session = true
+    polkit_placement = "attached"
+    session_placement = "floating"
+    transparency_mode = "soft"
+
+    [shell.screenshot]
+    remember_last_region = true
+
+    [shell.session]
+    grid = true
+    show_shortcuts = false
+
+        [[shell.session.actions]]
+        action = "lock"
+        countdown_seconds = 0.0
+        enabled = true
+        shortcut = "1"
+        variant = "default"
+
+        [[shell.session.actions]]
+        action = "logout"
+        countdown_seconds = 0.0
+        enabled = true
+        shortcut = "2"
+        variant = "default"
+
+        [[shell.session.actions]]
+        action = "command"
+        command = "systemctl sleep"
+        countdown_seconds = 0.0
+        enabled = true
+        glyph = "player-pause"
+        label = "Sleep"
+        shortcut = "3"
+        variant = "default"
+
+        [[shell.session.actions]]
+        action = "reboot"
+        countdown_seconds = 0.0
+        enabled = true
+        shortcut = "4"
+        variant = "default"
+
+        [[shell.session.actions]]
+        action = "shutdown"
+        countdown_seconds = 0.0
+        enabled = true
+        shortcut = "5"
+        variant = "default"
+
+        [[shell.session.actions]]
+        action = "command"
+        command = "systemctl hibernate"
+        countdown_seconds = 0.0
+        enabled = true
+        glyph = "hibernate"
+        label = "Hibernate"
+        shortcut = "6"
+        variant = "default"
+
+[theme]
+builtin = "Noctalia"
+community_palette = "Oxocarbon"
+mode = "auto"
+source = "wallpaper"
+terminal_colors = "standard"
+
+    [theme.templates]
+    builtin_ids = [ "gtk3", "gtk4", "kcolorscheme", "kitty", "luciole", "qt", "umbriel" ]
+
+[wallpaper]
+directory = "/home/heal/picture/wallpaper"
+directory_dark = "/home/heal/picture/wallpaper/Dark"
+directory_light = "/home/heal/picture/wallpaper/Light"
+transition = [ "diamond", "disc", "fade", "golden", "honeycomb", "melt", "pixel", "stripes", "vortex", "wipe", "zoom" ]
+transition_on_startup = true
+
+    [wallpaper.automation]
+    recursive = true
+
+    [wallpaper.default]
+    path = "/home/heal/picture/wallpaper/Light/nier_replicant.jpeg"
+
+    [wallpaper.last]
+    path = "/home/heal/picture/wallpaper/Light/nier_replicant.jpeg"
+
+    [wallpaper.monitors.eDP-1]
+    path = "/home/heal/picture/wallpaper/Light/nier_replicant.jpeg"
+
+[widget.active_window]
+icon_size = 18
+title_scroll = "on_hover"
+
+[widget.bar]
+type = "ahmedhossamdev/sticky-notes:bar"
+
+[widget.battery]
+display_mode = "graphic"
+peek = true
+show_label = false
+
+[widget.brightness]
+peek = true
+
+[widget.clock]
+format = "%H:%M %b-%e"
+tooltip_format = "%c"
+
+[widget.keyboard_layout.actions]
+left = "exec fcitx5-remote -t"
+right = "exec fcitx5-configtool"
+
+[widget.media]
+art_size = 20
+hide_when_no_media = true
+show_progress = true
+title_scroll = "on_hover"
+
+[widget.network]
+peek = true
+
+[widget.spacer_0]
+type = "spacer"
+
+[widget.taskbar]
+capsule = true
+icon_scale = 1.1
+inactive_opacity = 0.7
+only_active_workspace = true
+
+    [widget.taskbar.actions]
+    scroll_left = "taskbar-cycle prev"
+    scroll_right = "taskbar-cycle next"
+
+[widget.tray]
+detached_panel = true
+drawer = true
+drawer_background_opacity = 0.6
+drawer_columns = 4
+peek = true
+
+[widget.volume]
+peek = true
+
+[widget.warp]
+type = "levi/warp:warp"
+
+[widget.workspaces]
+active_pill_size = 2.0

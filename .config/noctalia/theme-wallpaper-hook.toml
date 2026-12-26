@@ -1,0 +1,3 @@
+[hooks]
+started = "setsid -f /home/heal/.config/noctalia/scripts/theme-wallpaper.sh </dev/null >>/home/heal/.local/state/noctalia/theme-wallpaper-hook.log 2>&1"
+theme_mode_changed = "setsid -f /home/heal/.config/noctalia/scripts/theme-wallpaper.sh </dev/null >>/home/heal/.local/state/noctalia/theme-wallpaper-hook.log 2>&1"
